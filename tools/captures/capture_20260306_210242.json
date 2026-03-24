@@ -1,0 +1,140 @@
+{
+  "session": {
+    "start": "2026-03-06T21:02:42.373117",
+    "end": "2026-03-06T21:03:26.821386",
+    "count": 1
+  },
+  "findings": {
+    "x_goog_api_client": [
+      "gl-node/22.21.1"
+    ],
+    "user_agents": [
+      "antigravity/1.19.6 darwin/arm64 google-api-nodejs-client/10.3.0"
+    ],
+    "model_values": {},
+    "completion_modes": [],
+    "completion_methods": [],
+    "chat_fields": [],
+    "request_types": [],
+    "endpoints": [
+      "other"
+    ],
+    "headers_by_endpoint": {
+      "other": {
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br",
+        "authorization": "Bearer REDACTED_GOOGLE_OAUTH_ACCESS_TOKEN",
+        "content-type": "application/json",
+        "user-agent": "antigravity/1.19.6 darwin/arm64 google-api-nodejs-client/10.3.0",
+        "x-goog-api-client": "gl-node/22.21.1",
+        "Host": "daily-cloudcode-pa.googleapis.com",
+        "Connection": "close"
+      }
+    },
+    "sse_samples": [],
+    "load_code_assist_response": null
+  },
+  "flows": [
+    {
+      "n": 1,
+      "ts": "2026-03-06T21:02:44.214912",
+      "endpoint": "other",
+      "label": "other",
+      "url": "https://daily-cloudcode-pa.googleapis.com/v1internal/cascadeNuxes",
+      "method": "GET",
+      "req_headers": {
+        "accept": "*/*",
+        "accept-encoding": "gzip, deflate, br",
+        "authorization": "Bearer REDACTED_GOOGLE_OAUTH_ACCESS_TOKEN",
+        "content-type": "application/json",
+        "user-agent": "antigravity/1.19.6 darwin/arm64 google-api-nodejs-client/10.3.0",
+        "x-goog-api-client": "gl-node/22.21.1",
+        "Host": "daily-cloudcode-pa.googleapis.com",
+        "Connection": "close"
+      },
+      "req_body": null,
+      "resp_status": 200,
+      "resp_headers": {
+        "Content-Type": "application/json; charset=UTF-8",
+        "Vary": "Origin, X-Origin, Referer",
+        "Content-Encoding": "gzip",
+        "Date": "Fri, 06 Mar 2026 13:02:48 GMT",
+        "Server": "ESF",
+        "X-XSS-Protection": "0",
+        "X-Frame-Options": "SAMEORIGIN",
+        "X-Content-Type-Options": "nosniff",
+        "Server-Timing": "gfet4t7; dur=16",
+        "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+        "Connection": "close",
+        "Transfer-Encoding": "chunked"
+      },
+      "resp_body": {
+        "cascadeNuxes": [
+          {
+            "uid": 22,
+            "location": "CASCADE_NUX_LOCATION_MODEL_SELECTOR",
+            "analyticsEvent": "AGENT_NUX_EVENT_GEMINI_3_1_PRO_CHAT_CLIENT",
+            "learnMoreUri": "https://antigravity.google/blog/gemini-3-1-pro-in-google-antigravity",
+            "priority": 20,
+            "title": "Introducing Gemini 3.1 Pro!",
+            "body": "Available in the latest version of Antigravity."
+          },
+          {
+            "uid": 21,
+            "location": "CASCADE_NUX_LOCATION_MANAGER_BOTTOM_LEFT",
+            "analyticsEvent": "AGENT_NUX_EVENT_GEMINI_3_1_PRO_AGENT_MANAGER",
+            "learnMoreUri": "https://antigravity.google/blog/gemini-3-1-pro-in-google-antigravity",
+            "priority": 20,
+            "title": "Introducing Gemini 3.1 Pro!",
+            "body": "Available in the latest version of Antigravity."
+          },
+          {
+            "uid": 4,
+            "location": "CASCADE_NUX_LOCATION_MODEL_SELECTOR",
+            "analyticsEvent": "AGENT_NUX_EVENT_MODEL_SELECTOR_NUX",
+            "priority": 15,
+            "title": "Selecting a model",
+            "body": "Click here to browse the available models."
+          },
+          {
+            "uid": 2,
+            "location": "CASCADE_NUX_LOCATION_RULES_TAB",
+            "analyticsEvent": "AGENT_NUX_EVENT_CUSTOMIZE_BEHAVIOR",
+            "priority": 2,
+            "title": "Tip: Customize the Agent",
+            "body": "By adding rules, you can change how the Agent generates suggestions and writes code."
+          },
+          {
+            "uid": 11,
+            "location": "CASCADE_NUX_LOCATION_ARTIFACT_VIEW_BOTTOM_LEFT",
+            "trigger": "CASCADE_NUX_TRIGGER_MANAGER_ARTIFACT_OPENED",
+            "analyticsEvent": "AGENT_NUX_EVENT_MANAGER_ARTIFACT_COMMENT",
+            "priority": 2,
+            "title": "Comment on artifacts",
+            "body": "Select content within artifacts to leave a comment for the agent.",
+            "videoUrl": "https://www.gstatic.com/antigravity/nuxes/artifact_commenting.mp4"
+          },
+          {
+            "uid": 12,
+            "location": "CASCADE_NUX_LOCATION_MANAGER_BOTTOM_LEFT",
+            "trigger": "CASCADE_NUX_TRIGGER_MANAGER_FILE_OPENED",
+            "analyticsEvent": "AGENT_NUX_EVENT_MANAGER_FILE_COMMENT",
+            "priority": 2,
+            "title": "Comment on files",
+            "body": "Select text within files to leave a comment for the agent.",
+            "videoUrl": "https://www.gstatic.com/antigravity/nuxes/file_commenting.mp4"
+          },
+          {
+            "uid": 9,
+            "location": "CASCADE_NUX_LOCATION_TOOLBAR",
+            "trigger": "CASCADE_NUX_TRIGGER_OPEN_BROWSER_URL",
+            "analyticsEvent": "AGENT_NUX_EVENT_OPEN_BROWSER_URL",
+            "title": "Browser Use",
+            "body": "The Agent runs a Chrome instance that you both can use."
+          }
+        ]
+      },
+      "resp_ct": "application/json; charset=UTF-8"
+    }
+  ]
+}

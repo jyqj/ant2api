@@ -1,0 +1,28 @@
+=== REQUEST INFO ===
+Version: dev
+URL: /v1/chat/completions
+Method: POST
+Timestamp: 2026-03-12T13:58:08.092203803Z
+
+=== HEADERS ===
+Accept: */*
+Authorization: Bearer your...ey-1
+Content-Type: application/json
+Content-Length: 107
+User-Agent: curl/8.7.1
+
+=== REQUEST BODY ===
+{"model":"gemini-2.5-flash","messages":[{"role":"user","content":"Say hello in one word"}],"max_tokens":10}
+
+=== API RESPONSE ===
+Timestamp: 2026-03-12T13:58:08.093953595Z
+{"error":{"message":"unknown provider for model gemini-2.5-flash","type":"server_error","code":"internal_server_error"}}
+
+=== RESPONSE ===
+Status: 502
+Access-Control-Allow-Headers: *
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+
+{"error":{"message":"unknown provider for model gemini-2.5-flash","type":"server_error","code":"internal_server_error"}}

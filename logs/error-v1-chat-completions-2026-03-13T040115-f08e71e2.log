@@ -1,0 +1,51 @@
+=== REQUEST INFO ===
+Version: dev
+URL: /v1/chat/completions
+Method: POST
+Timestamp: 2026-03-13T04:01:14.721641043Z
+
+=== HEADERS ===
+Accept: */*
+Sec-Ch-Ua-Platform: "macOS"
+Authorization: Bearer te...ey
+Http-Referer: https://cherry-ai.com
+Content-Type: application/json
+Sec-Fetch-Site: cross-site
+Connection: keep-alive
+X-Title: Cherry Studio
+Accept-Language: zh-CN
+Accept-Encoding: gzip, deflate, br, zstd
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) CherryStudio/1.7.24 Chrome/144.0.7559.220 Electron/40.6.1 Safari/537.36
+Content-Length: 154
+Sec-Ch-Ua: "Not(A:Brand";v="8", "Chromium";v="144"
+Sec-Fetch-Dest: empty
+Sec-Fetch-Mode: cors
+Sec-Ch-Ua-Mobile: ?0
+
+=== REQUEST BODY ===
+{"model":"gemini-2.5-pro","temperature":1,"top_p":1,"messages":[{"role":"user","content":"你好"}],"stream":true,"stream_options":{"include_usage":true}}
+
+=== API RESPONSE ===
+Timestamp: 2026-03-13T04:01:15.906804793Z
+{
+  "error": {
+    "code": 500,
+    "message": "Internal error encountered.",
+    "status": "INTERNAL"
+  }
+}
+
+=== RESPONSE ===
+Status: 500
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: *
+Content-Type: application/json
+
+{
+  "error": {
+    "code": 500,
+    "message": "Internal error encountered.",
+    "status": "INTERNAL"
+  }
+}

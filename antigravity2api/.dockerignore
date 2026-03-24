@@ -1,0 +1,50 @@
+# Version control
+.git
+.gitignore
+
+# Pre-built binary (rebuild in Docker)
+antigravity2api
+
+# Frontend dependencies (reinstall in Docker)
+frontend/node_modules
+frontend/dist
+
+# Runtime data
+auths/
+logs/
+conv/
+temp/
+refs/
+pgstore/
+gitstore/
+objectstore/
+static/
+
+# Configuration (mounted at runtime)
+config.yaml
+.env
+
+# IDE and tooling
+.vscode/
+.idea/
+.codex/
+.claude/
+.gemini/
+.serena/
+.agent/
+.agents/
+.opencode/
+.bmad/
+_bmad/
+_bmad-output/
+
+# Documentation
+docs/
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+
+# OS files
+.DS_Store
+._*
+*.exe

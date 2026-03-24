@@ -1,0 +1,40 @@
+=== REQUEST INFO ===
+Version: dev
+URL: /v1/chat/completions
+Method: POST
+Timestamp: 2026-03-13T04:02:08.566978971Z
+
+=== HEADERS ===
+Content-Type: application/json
+Content-Length: 89
+User-Agent: curl/8.7.1
+Accept: */*
+Authorization: Bearer te...ey
+
+=== REQUEST BODY ===
+{"model":"gemini-2.5-pro","messages":[{"role":"user","content":"你好"}],"stream":false}
+
+=== API RESPONSE ===
+Timestamp: 2026-03-13T04:02:16.311456794Z
+{
+  "error": {
+    "code": 500,
+    "message": "Internal error encountered.",
+    "status": "INTERNAL"
+  }
+}
+
+=== RESPONSE ===
+Status: 500
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: *
+Content-Type: application/json
+
+{
+  "error": {
+    "code": 500,
+    "message": "Internal error encountered.",
+    "status": "INTERNAL"
+  }
+}

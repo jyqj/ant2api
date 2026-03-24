@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+._*
+
+# credentials / local runtime state
+auths/
+**/auths/
+config.yaml
+**/config.yaml
+.env
+**/.env
+
+# generated deps / build outputs
+**/node_modules/
+**/dist/
+**/bin/
+**/tmp/
+**/temp/
+
+# git internals from nested sources
+**/.git/

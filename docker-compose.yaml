@@ -1,0 +1,26 @@
+services:
+  antigravity2api:
+    build:
+      context: ./antigravity2api
+      args:
+        VERSION: ${VERSION:-dev}
+        COMMIT: ${COMMIT:-none}
+        BUILD_DATE: ${BUILD_DATE:-unknown}
+    image: antigravity2api:latest
+    container_name: antigravity2api
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "8317:8080"
+    volumes:
+      - ./config.docker.yaml:/app/config.yaml
+      - ./auths:/app/auths
+      - ./logs:/app/logs
+    environment:
+      - GIN_MODE=release
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

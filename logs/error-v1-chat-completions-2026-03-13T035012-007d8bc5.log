@@ -1,0 +1,105 @@
+=== REQUEST INFO ===
+Version: dev
+URL: /v1/chat/completions
+Method: POST
+Timestamp: 2026-03-13T03:50:11.569939625Z
+
+=== HEADERS ===
+Content-Length: 162
+Sec-Fetch-Site: cross-site
+Sec-Ch-Ua: "Not(A:Brand";v="8", "Chromium";v="144"
+Accept: */*
+Http-Referer: https://cherry-ai.com
+Content-Type: application/json
+Sec-Fetch-Mode: cors
+Sec-Fetch-Dest: empty
+Authorization: Bearer te...ey
+Sec-Ch-Ua-Mobile: ?0
+Accept-Language: zh-CN
+Connection: keep-alive
+Sec-Ch-Ua-Platform: "macOS"
+X-Title: Cherry Studio
+Accept-Encoding: gzip, deflate, br, zstd
+User-Agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) CherryStudio/1.7.24 Chrome/144.0.7559.220 Electron/40.6.1 Safari/537.36
+
+=== REQUEST BODY ===
+{"model":"gemini-3.1-pro-preview","temperature":1,"top_p":1,"messages":[{"role":"user","content":"你好"}],"stream":true,"stream_options":{"include_usage":true}}
+
+=== API RESPONSE ===
+Timestamp: 2026-03-13T03:50:12.9053285Z
+{
+  "error": {
+    "code": 403,
+    "message": "Verify your account to continue.",
+    "status": "PERMISSION_DENIED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "VALIDATION_REQUIRED",
+        "domain": "cloudcode-pa.googleapis.com",
+        "metadata": {
+          "validation_url": "https://accounts.google.com/signin/continue?sarp=1&scc=1&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&plt=AKgnsbsn4GeA8FQX_MvbVXlybHx5Sva6a7i84hoe35DYhGEGeab54QY0-5y4Jd-IOaizYNNFlMK0TlCiXnbxjY-WIclQtnhEPoNb6LAubpJsRkIRpGvhitd1fuBu6J-WNmAnyLbGvUKA&flowName=GlifWebSignIn&authuser",
+          "validation_learn_more_link_text": "Learn more",
+          "validation_learn_more_url": "https://support.google.com/accounts?p=al_alert",
+          "validation_error_message": "Verify your account to continue.",
+          "validation_url_link_text": "Verify your account"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Verify your account",
+            "url": "https://accounts.google.com/signin/continue?sarp=1&scc=1&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&plt=AKgnsbsn4GeA8FQX_MvbVXlybHx5Sva6a7i84hoe35DYhGEGeab54QY0-5y4Jd-IOaizYNNFlMK0TlCiXnbxjY-WIclQtnhEPoNb6LAubpJsRkIRpGvhitd1fuBu6J-WNmAnyLbGvUKA&flowName=GlifWebSignIn&authuser"
+          },
+          {
+            "description": "Learn more",
+            "url": "https://support.google.com/accounts?p=al_alert"
+          }
+        ]
+      }
+    ]
+  }
+}
+
+=== RESPONSE ===
+Status: 403
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+Access-Control-Allow-Headers: *
+
+{
+  "error": {
+    "code": 403,
+    "message": "Verify your account to continue.",
+    "status": "PERMISSION_DENIED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+        "reason": "VALIDATION_REQUIRED",
+        "domain": "cloudcode-pa.googleapis.com",
+        "metadata": {
+          "validation_url": "https://accounts.google.com/signin/continue?sarp=1&scc=1&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&plt=AKgnsbsn4GeA8FQX_MvbVXlybHx5Sva6a7i84hoe35DYhGEGeab54QY0-5y4Jd-IOaizYNNFlMK0TlCiXnbxjY-WIclQtnhEPoNb6LAubpJsRkIRpGvhitd1fuBu6J-WNmAnyLbGvUKA&flowName=GlifWebSignIn&authuser",
+          "validation_learn_more_link_text": "Learn more",
+          "validation_learn_more_url": "https://support.google.com/accounts?p=al_alert",
+          "validation_error_message": "Verify your account to continue.",
+          "validation_url_link_text": "Verify your account"
+        }
+      },
+      {
+        "@type": "type.googleapis.com/google.rpc.Help",
+        "links": [
+          {
+            "description": "Verify your account",
+            "url": "https://accounts.google.com/signin/continue?sarp=1&scc=1&continue=https://developers.google.com/gemini-code-assist/auth/auth_success_gemini&plt=AKgnsbsn4GeA8FQX_MvbVXlybHx5Sva6a7i84hoe35DYhGEGeab54QY0-5y4Jd-IOaizYNNFlMK0TlCiXnbxjY-WIclQtnhEPoNb6LAubpJsRkIRpGvhitd1fuBu6J-WNmAnyLbGvUKA&flowName=GlifWebSignIn&authuser"
+          },
+          {
+            "description": "Learn more",
+            "url": "https://support.google.com/accounts?p=al_alert"
+          }
+        ]
+      }
+    ]
+  }
+}

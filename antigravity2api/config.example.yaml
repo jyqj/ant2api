@@ -1,0 +1,62 @@
+# =============================================================================
+# Antigravity2API 配置文件示例
+# =============================================================================
+# 将此文件复制为 config.yaml 并根据需要修改
+
+# 服务端口
+port: 8080
+
+# 绑定地址 (留空绑定所有网络接口)
+# host: "127.0.0.1"
+
+# 认证文件目录
+auth-dir: "auths"
+
+# 调试模式
+debug: false
+
+# API 密钥 (用于客户端认证)
+api-keys:
+  # - "your-api-key-here"
+
+# 代理设置 (可选)
+# proxy-url: "http://127.0.0.1:7890"
+
+# 远程管理面板
+remote-management:
+  # 管理密钥 (设置后启用管理 API，支持明文或 bcrypt 格式)
+  # secret-key: "your-management-secret"
+  # 允许远程访问管理 API (默认仅本地)
+  allow-remote: false
+  # 禁用控制面板
+  # disable-control-panel: false
+
+# TLS/HTTPS 配置
+# tls:
+#   enable: false
+#   cert: "/path/to/cert.pem"
+#   key: "/path/to/key.pem"
+
+# 请求重试
+# request-retry: 1
+# max-retry-credentials: 0
+# max-retry-interval: 0
+
+# 配额超限行为
+# quota-exceeded:
+#   switch-project: false
+#   switch-preview-model: false
+
+# 凭据路由策略: "round-robin" (默认) 或 "fill-first"
+# routing:
+#   strategy: "round-robin"
+
+# 日志配置
+# logging-to-file: false
+# logs-max-total-size-mb: 0
+# request-log: false
+
+# 流式传输配置
+# streaming:
+#   keepalive-seconds: 0
+#   bootstrap-retries: 0

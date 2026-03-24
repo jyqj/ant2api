@@ -1,0 +1,32 @@
+ID,优先级,类别,项目,当前状态,验证方法,具体操作,预期耗时,影响范围,涉及文档
+T01,P0,二进制分析,generateContent 完整请求体静态复核,🟢 主体结构已由反编译确认——外层 v1internal 8 字段、内层 aiplatform.master 15 字段、序列化与装配链已明确；仅剩少量值级问题,Ghidra 复核 BuildGenerateContentRequest + GenerateContent + doRequestAndUnmarshal,"1. 以 0x1014e9840 / 0x1014ed3d0 / 0x1014f90b0 为主线复核请求构造
+2. 核对外层 v1internal 与内层 aiplatform.master 的字段装配顺序
+3. 确认 project / user_agent / request_type / enabled_credit_types / session_id 的来源
+4. 仅将 endpoint / labels / model_armor / service_account 等保留为值级未定项",0min（主体已静态确认）,最核心API——确认整个请求体格式,"03,04,12,13,14,16"
+T02,P0,二进制分析,X-Goog-Api-Client gccl 精确版本号,🟡 已静态提取出通用库版本：`gdcl/0.261.0`（gensupport）与 `gccl/1.72.0`（bigquery）；但 CodeAssist 主链是否真正发送该头仍未闭环,更深层 .rodata / data-flow 逆向；必要时 mitmproxy 兜底,"1. 在 Ghidra 中定位 gax.XGoogHeader / getVersionClient 调用链
+2. 追踪 gccl 对应第二个 %s 的来源
+3. 若版本常量仍无法落地，再以一次真实 Go LS 请求抓包兜底确认",45min,影响所有 Go LS 核心层请求的 header,"03,05,11,13,14,16"
+T03,P0,二进制分析,内层 aiplatform.master model 字段格式,🟢 现有静态证据已支持常规 generateContent 主路径中“两层都写同一个短 model ID”；override 特例现已进一步收紧为 `Model` 枚举 `0x146 = MODEL_GOOGLE_GEMINI_INTERNAL_BYOM`；新追到的关联对象短串是 `LLAMA_WITH_SPECIAL`，但 nested payload 为 `Cascade/Windsurf` prompt 片段，因此它更像 prompt/templater 配置而非外部短 model ID，剩余只差该特例的外部短名/入口集合,Ghidra 定点分析 BuildGenerateContentRequest + model override 分支,"1. 逆向 BuildGenerateContentRequest 中内层 model 的赋值点
+2. 跟踪 “Model %v requires model info override” 相关错误路径
+3. 区分通用主路径与少数特例 override / 省略路径",20min,影响模型路由是否正确,"04,12,13,16"
+T04,P0,二进制分析,streamGenerateContent SSE 响应格式,🟢 SSE 框架已由反编译确认——text/event-stream + chunked + Scanner 按行消费 + 连接关闭结束,Ghidra 复核 StreamGenerateContent + sendStreamRequest + deserializeStreamResponse,"1. 复核 0x1014eb5a0 / 0x1014f9970 / 0x1014f9a60 三段流式路径
+2. 确认成功路径返回基于 response body 的 scanner
+3. 确认错误路径提取 x-goog-sherlog-Link 与 x-cloudaicompanion-trace-id",0min（主体已静态确认）,影响 SSE 流式解析逻辑,"03,12,14,16"
+T05,P1,二进制分析,recordCodeAssistMetrics 请求框架,🟢 已由 metrics.proto raw descriptor 直接确认：顶层为 project/request_id/metadata/repeated metrics，事件 oneof 位于 CodeAssistMetric.event；CompletionMode/Method 也已同步落地,raw descriptor 提取 + Ghidra 复核 rawDescGZIP.func1,"1. `metrics.proto` raw descriptor = `&UNK_10220a3ca,0x1adc`
+2. `RecordCodeAssistMetricsRequest` = project/request_id/metadata/repeated metrics
+3. `CodeAssistMetric` = timestamp + event oneof + md",0min（已静态确认）,影响遥测指标上报,"04,12,13,15,16"
+T06,P1,二进制分析,CompletionMode 枚举精确值,🟢 已通过 metrics.proto raw descriptor 提取确认：UNKNOWN=0 / LANGUAGE_CLIENT=1 / TYPEOVER=2 / TYPEOVER_NEWLINE=3 / TRANSFORM_CODE=4,Ghidra 定位 rawDescGZIP.func1 + 直接解析 FileDescriptorProto,"1. `0x100710500` 暴露 `&UNK_10220a3ca,0x1adc`
+2. 直接解析 `metrics.proto`
+3. 落地 name ↔ number 真值",0min（已静态确认）,影响补全 metrics 上报,"04,11,13,15,16"
+T07,P1,二进制分析,requestId 各 request_type 的前缀模式,🟡 已静态确认 generateContent/streamGenerateContent 主路径会把 `<request_type>/<uuid>` 或高置信度的 `<request_type>/<epoch_ms>/<string>/<int32>` 写入外层 `request_id`；其中四段路径第 3/第 4 段已继续收紧到 helper 的 string/int32 字段；`GetImageGeneration` 固定 `image_gen/...`，且图像分支第 3/第 4 段高置信度来自 `image_generation_model_ids[0]` 的 string/int32。原先怀疑的“纯 UUID request_id 分支”现已可排除：`range1` 里的 UUID 发生在请求发送后，且已进一步钉成 `Part_FunctionCall.FunctionCall.Id(+0x08/+0x10)` 缺位时对 `ChatToolCall.id` 的 fallback，同时 tool-arg 增量来自 `FunctionCall.PartialArgs[*].Delta.string_value`,Ghidra 定点分析 request_id 生成 helper 与各 request_type 调用分支,"1. 继续命名 `%v/%v/%v/%v` 第 3/第 4 分量的业务语义
+2. 继续缩小 `GetChatMessage.func3` / `GetStreamingExternalChatCompletions.func1.4` 的上游进入条件
+3. 确认 GenerateContent 非流式主路径是否完全复用同一 helper",20min,影响请求追踪一致性,"00,02,12,13,14,15,16"
+T08,P1,二进制分析,CompletionMode 枚举定义定位,🟢 已由 metrics.proto raw descriptor / Descriptor 链闭环，不再需要回退抓包,Ghidra + raw descriptor 直接解析,"1. `EnumDescriptor` → `metrics_proto_rawDescGZIP`
+2. `rawDescGZIP.func1` → 原始 descriptor 地址
+3. 直接解析出枚举定义",0min（已静态确认）,确认 metrics 中 CompletionMode 的正确值,"04,13,15,16"
+T09,P2,二进制分析,Stop Patterns 各 Templater 实际返回值,"🟢 已直接确认：CHATML=`<|im_end|>,<|im_start|>`；DEEPSEEK=`<｜end▁of▁sentence｜>`；LLAMA3/CHAT_TRANSCRIPT=`[]`",Ghidra 反编译 + rodata 原始字节提取,"1. 从 `GetStopPatterns` 返回 slice 中取常量地址
+2. 直接读取 `0x101fcb62c/0x101ff92f5/0x1020d0a77` 字节
+3. 校正旧文档的 `eot_id/endoftext/[/INST]` 推测",0min（主实现已静态确认）,仅影响 BYOM 非 Gemini 模型（Gemini 主路径不受影响）,"12,13,16"
+T10,P2,二进制分析,GenerateChatRequest field 2-13 struct tags,🟢 已由 cloudcode.proto raw descriptor 直接确认完整字段：1-15 全部落地，旧的 model_id/request_type/user_context/conversation_id 猜测已废弃,Ghidra 定位 rawDescGZIP.func1 + 直接解析 FileDescriptorProto,"1. `0x1007105a0` 暴露 `&DAT_10226f083,0x77d7`
+2. 直接解析 `cloudcode.proto`
+3. 提取 field 1-15 / json name / optional 信息",0min（已静态确认）,影响聊天请求兼容性,"04,12,13,15,16"
